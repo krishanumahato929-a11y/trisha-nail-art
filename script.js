@@ -1361,11 +1361,17 @@
     saveDb(false);
     renderPastBookings();
 
+    var bookingId = "#TNA-" + String(Math.floor(100000 + Math.random() * 900000));
     var lines = [
-      "New Booking Request — Trisha Nail Art",
-      "Customer: " + custName + " (" + custPhone + ")",
+      "*Trisha Nail Art Booking*",
+      "Booking ID: " + bookingId,
+      "Customer Name: " + custName,
+      "Contact Number: " + custPhone,
+      "Design Code: " + (d ? d.code : "Custom"),
+      "Design Name: " + (d ? d.title : "Nail Art Service"),
+      "Category & Color: " + (d ? d.category + " / " + d.color : "Custom"),
+      "Price: ₹" + (d ? d.price : 0),
       "Service Mode: " + (bookingMode === "home" ? "Home Service" : "Studio Appointment"),
-      "Design: " + (d ? d.title + " [" + d.code + "] - ₹" + d.price : "Custom"),
       "Date: " + selectedDateStr,
       "Time Slot: " + selectedSlot
     ];
@@ -1376,6 +1382,7 @@
       if (maps) lines.push("Maps: " + maps);
     }
     if (note) lines.push("Note: " + note);
+    if (d && d.image) lines.push("Design Photo Link: " + d.image);
 
     var waNum = (db.admin.whatsapp || "8509460640").replace(/\D/g, "");
     if (waNum.length === 10) waNum = "91" + waNum;
