@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="CNZZj-clKbl_AmTmRNk" />
+  <title>Trisha Nail Art</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splashOverlay" class="splash-overlay">
+    <div class="splash-card">
+      <div class="splash-emblem">✦</div>
+      <h1 class="splash-title">Trisha Nail Art</h1>
+      <p class="splash-sub">Velvet • Berry • Rose • Gold</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-badge">T</div>
+        <div class="brand-text">
+          <div class="brand-name">Trisha Nail Art</div>
+          <div id="brandSub" class="brand-sub">Velvet • Berry • Rose • Gold</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="openAdminQuickBtn">Admin</button>
+        <button type="button" class="pill-btn lang-btn" id="langSwitchBtn">বাংলা / EN</button>
+      </div>
+    </header>
+
+    <div class="ticker-bar">
+      <div id="tickerContent" class="ticker-content">
+        ✨ Royal Bridal, Gel &amp; Party Nail Art by Trisha Nail Art • Ranaghat to Krishnanagar Home Service &amp; Studio Slots Open • Book Now ✨
+      </div>
+    </div>
+
+    <main class="main-content">
+      <section id="view-home" class="view-section active">
+        <div class="search-card glass-card">
+          <div class="search-row">
+            <input type="text" id="searchInput" placeholder="Search nail designs, colors, occasions..." />
+            <button type="button" class="mini-btn" id="resetSearchBtn">Reset / Show All</button>
+          </div>
+          <div id="trendingChips" class="chips-wrap"></div>
+          <div id="filterPills" class="pills-wrap"></div>
+        </div>
+
+        <div id="bestMatchesBlock" class="hidden">
+          <h2 id="bestMatchesHeading" class="block-heading">Best Matches</h2>
+          <div id="bestMatchesGrid" class="design-grid"></div>
+        </div>
+
+        <h2 id="allDesignsHeading" class="block-heading">All Designs</h2>
+        <div id="allDesignsGrid" class="design-grid"></div>
+      </section>
+
+      <section id="view-categories" class="view-section">
+        <h2 id="catViewTitle" class="block-heading">Explore Categories</h2>
+        <div id="categoryOverviewGrid" class="cat-grid"></div>
+      </section>
+
+      <section id="view-saved" class="view-section">
+        <h2 id="savedViewTitle" class="block-heading">Saved Designs</h2>
+        <p id="emptySavedMsg" class="empty-msg hidden">No saved designs yet. Tap ♡ on any design card.</p>
+        <div id="savedDesignsGrid" class="design-grid"></div>
+      </section>
+
+      <section id="view-feedback" class="view-section">
+        <h2 id="feedbackViewTitle" class="block-heading">Client Feedback &amp; Ratings</h2>
+        <form id="feedbackForm" class="glass-card form-grid">
+          <input type="text" id="fbName" required placeholder="Your Name" />
+          <select id="fbRating">
+            <option value="5.0">★★★★★ (5.0)</option>
+            <option value="4.9">★★★★☆ (4.9)</option>
+            <option value="4.8">★★★★☆ (4.8)</option>
+            <option value="4.5">★★★★☆ (4.5)</option>
+          </select>
+          <textarea id="fbComment" required placeholder="Share your experience with Trisha nail art..."></textarea>
+          <button type="submit" id="fbSubmitBtn" class="action-btn gold-btn">Submit Review</button>
+        </form>
+        <div id="feedbackList" class="stack-list"></div>
+      </section>
+
+      <section id="view-account" class="view-section">
+        <h2 id="accountTitle" class="block-heading">My Account &amp; Booking</h2>
+
+        <div class="glass-card form-grid">
+          <label id="lblCustName" class="field-label">Customer Name</label>
+          <input type="text" id="custNameInput" placeholder="Enter your full name" />
+          <label id="lblCustPhone" class="field-label">Customer Contact Number</label>
+          <input type="tel" id="custPhoneInput" placeholder="Enter 10-digit mobile number" />
+          <button type="button" id="saveCustomerBtn" class="action-btn primary-btn">Save Profile Details</button>
+        </div>
+
+        <div class="glass-card form-grid">
+          <h3 id="bookingHeading" class="sub-heading">Book Home Service or Studio Appointment</h3>
+          <div id="selectedDesignBanner" class="info-box">Please select a design</div>
+
+          <div class="two-col">
+            <button type="button" id="modeHomeBtn" class="mode-btn active">Home Service</button>
+            <button type="button" id="modeStudioBtn" class="mode-btn">Studio Appointment</button>
+          </div>
+
+          <div id="homeServiceFields" class="form-grid">
+            <label id="lblStation" class="field-label">Select Station (Ranaghat to Krishnanagar)</label>
+            <select id="stationSelect"></select>
+            <div id="stationAlertBox" class="alert-box hidden"></div>
+
+            <label id="lblAddress" class="field-label">Proper Address</label>
+            <input type="text" id="custAddressInput" placeholder="House/Flat no, Street, Locality" />
+
+            <label id="lblLandmark" class="field-label">Landmark / Gate Note</label>
+            <input type="text" id="custLandmarkInput" placeholder="Nearby landmark or gate instruction" />
+
+            <label id="lblMapsLink" class="field-label">Google Maps Location Link</label>
+            <div class="search-row">
+              <input type="url" id="mapsLinkInput" placeholder="Paste or detect Google Maps link" />
+              <button type="button" id="detectGpsBtn" class="mini-btn">GPS</button>
+            </div>
+          </div>
+
+          <label id="lblDate" class="field-label">Select Date (Past &amp; Blocked Dates Disabled)</label>
+          <div class="calendar-box">
+            <div class="cal-header">
+              <button type="button" id="prevMonthBtn" class="mini-btn">‹</button>
+              <span id="calMonthLabel" class="cal-month"></span>
+              <button type="button" id="nextMonthBtn" class="mini-btn">›</button>
+            </div>
+            <div id="calWeekdays" class="cal-weekdays"></div>
+            <div id="calDaysGrid" class="cal-days"></div>
+          </div>
+
+          <label id="lblSlot" class="field-label">Select Time Slot (6:00 AM – 10:00 PM)</label>
+          <div id="timeSlotsGrid" class="slots-grid"></div>
+
+          <label id="lblNote" class="field-label">Optional Note</label>
+          <input type="text" id="bookingNoteInput" placeholder="Any special request..." />
+
+          <button type="button" id="sendWhatsappBookingBtn" class="action-btn whatsapp-btn">Book via WhatsApp</button>
+        </div>
+
+        <div class="glass-card">
+          <h3 id="pastBookingsHeading" class="sub-heading">Past Bookings &amp; Book Again</h3>
+          <div id="pastBookingsList" class="stack-list"></div>
+        </div>
+
+        <div class="glass-card">
+          <h3 id="adminEntryHeading" class="sub-heading">Admin Portal</h3>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-bar">
+      <button type="button" class="bnav-btn active" data-view="home">
+        <span>🏠</span><small>Home</small>
+      </button>
+      <button type="button" class="bnav-btn" data-view="categories">
+        <span>🎀</span><small>Categories</small>
+      </button>
+      <button type="button" class="bnav-btn" data-view="saved">
+        <span>♡</span><small>Saved</small>
+      </button>
+      <button type="button" class="bnav-btn" data-view="feedback">
+        <span>⭐</span><small>Feedback</small>
+      </button>
+      <button type="button" class="bnav-btn" data-view="account">
+        <span>👤</span><small>My Account</small>
+      </button>
+    </nav>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button type="button" id="closeDetailModal" class="modal-close">✕</button>
+      <div id="detailModalContent" class="form-grid"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
