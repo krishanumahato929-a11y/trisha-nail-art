@@ -25,7 +25,7 @@ body {
   color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
-  padding-bottom: 84px;
+  padding-bottom: 136px;
 }
 
 .hidden {
@@ -639,10 +639,10 @@ textarea {
   z-index: 2147483640;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  background: rgba(18, 3, 13, 0.95);
+  background: rgba(18, 3, 13, 0.96);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
-  padding: 6px 4px;
+  padding: 8px 4px 64px;
 }
 
 .bnav-btn {
@@ -1038,15 +1038,4 @@ textarea {
 .theme-pack-sub {
   font-size: 11.5px;
   color: var(--muted);
-}
-
-
-/* Hide any Netlify-injected floating badge/drawer that could block bottom navigation */
-[id*="netlify" i],
-[class*="netlify" i],
-iframe[src*="netlify"],
-netlify-drawer {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
 }
