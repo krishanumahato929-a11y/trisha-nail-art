@@ -1053,40 +1053,60 @@
 
     var sIn = document.getElementById("searchInput");
     var q = (sIn ? sIn.value : "").trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
-    var filtered = db.designs.filter(function (d) {
-      var catMatch = true;
+    var scoredList = db.designs.map(function (d, idx) {
+      var score = 0;
+
       if (activeFilter !== "All") {
-        catMatch = d.category === activeFilter || d.color === activeFilter;
+        if (d.category === activeFilter || d.color === activeFilter) {
+          score += 200;
+        }
       }
-      var qMatch = true;
+
       if (q) {
-        var hay = [d.title, d.category, d.color, d.occasion, d.code, d.customValue].join(" ").toLowerCase();
-        qMatch = hay.indexOf(q) !== -1;
+        var titleL = String(d.title || "").toLowerCase();
+        var catL = String(d.category || "").toLowerCase();
+        var colL = String(d.color || "").toLowerCase();
+        var occL = String(d.occasion || "").toLowerCase();
+        var extraL = [d.code, d.customValue].join(" ").toLowerCase();
+
+        if (titleL.indexOf(q) === 0) score += 140;
+        else if (titleL.indexOf(q) !== -1) score += 110;
+        if (catL.indexOf(q) !== -1 || colL.indexOf(q) !== -1 || occL.indexOf(q) !== -1) score += 90;
+        if (extraL.indexOf(q) !== -1) score += 50;
+
+        tokens.forEach(function (tok) {
+          var stem = tok.length >= 5 ? tok.slice(0, 4) : tok;
+          if (titleL.indexOf(tok) !== -1 || (stem !== tok && titleL.indexOf(stem) !== -1)) score += 35;
+          if (catL.indexOf(tok) !== -1 || colL.indexOf(tok) !== -1 || occL.indexOf(tok) !== -1 ||
+              (stem !== tok && (catL.indexOf(stem) !== -1 || colL.indexOf(stem) !== -1 || occL.indexOf(stem) !== -1))) {
+            score += 25;
+          }
+          if (extraL.indexOf(tok) !== -1) score += 15;
+        });
       }
-      return catMatch && qMatch;
+
+      return { item: d, score: score, idx: idx };
     });
 
-    if (q) {
-      var scored = filtered.map(function (d) {
-        var score = 0;
-        var titleL = d.title.toLowerCase();
-        var catL = d.category.toLowerCase();
-        var colL = d.color.toLowerCase();
-        if (titleL.indexOf(q) === 0) score += 50;
-        else if (titleL.indexOf(q) !== -1) score += 30;
-        if (catL.indexOf(q) !== -1 || colL.indexOf(q) !== -1) score += 20;
-        if (d.occasion.toLowerCase().indexOf(q) !== -1) score += 10;
-        return { item: d, score: score };
-      }).sort(function (a, b) {
-        return b.score - a.score;
+    if (activeFilter !== "All" || q) {
+      scoredList.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.idx - b.idx;
       });
+    }
 
-      var topMatches = scored.slice(0, 4).map(function (x) { return x.item; });
+    if (q) {
+      var topMatches = scoredList.filter(function (x) { return x.score > 0; }).slice(0, 4).map(function (x) { return x.item; });
       if (bmBlock && bmGrid) {
-        bmBlock.classList.remove("hidden");
-        bmGrid.innerHTML = "";
-        topMatches.forEach(function (d) { bmGrid.appendChild(createDesignCard(d)); });
+        if (topMatches.length) {
+          bmBlock.classList.remove("hidden");
+          bmGrid.innerHTML = "";
+          topMatches.forEach(function (d) { bmGrid.appendChild(createDesignCard(d)); });
+        } else {
+          bmBlock.classList.add("hidden");
+        }
       }
     } else if (bmBlock) {
       bmBlock.classList.add("hidden");
@@ -1094,10 +1114,10 @@
 
     if (allGrid) {
       allGrid.innerHTML = "";
-      if (!filtered.length) {
+      if (!scoredList.length) {
         allGrid.innerHTML = '<p class="empty-msg">No matching designs found.</p>';
       } else {
-        filtered.forEach(function (d) { allGrid.appendChild(createDesignCard(d)); });
+        scoredList.forEach(function (x) { allGrid.appendChild(createDesignCard(x.item)); });
       }
     }
   }
@@ -2183,7 +2203,37 @@
     if (pIn && db.customer.phone) pIn.value = db.customer.phone;
   }
 
+  function removeNetlifyOverlay() {
+    var ownIds = { splashOverlay: 1, detailModal: 1, fullAdminPage: 1 };
+    var children = Array.prototype.slice.call(document.body.children || []);
+    children.forEach(function (el) {
+      if (!el || ownIds[el.id] || el.classList.contains("app-shell")) return;
+      var tag = (el.tagName || "").toLowerCase();
+      if (tag === "script" || tag === "style" || tag === "link") return;
+      var idCls = ((el.id || "") + " " + (el.className || "") + " " + tag + " " + (el.getAttribute("src") || "")).toLowerCase();
+      var txt = (el.textContent || "").toLowerCase();
+      if (idCls.indexOf("netlify") !== -1 || txt.indexOf("powered by netlify") !== -1) {
+        try {
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("pointer-events", "none", "important");
+          el.style.setProperty("visibility", "hidden", "important");
+          if (el.parentNode) el.parentNode.removeChild(el);
+        } catch (e) {}
+      }
+    });
+  }
+
   function startApp() {
+    removeNetlifyOverlay();
+    if (window.MutationObserver && document.body) {
+      try {
+        var netlifyObs = new MutationObserver(removeNetlifyOverlay);
+        netlifyObs.observe(document.body, { childList: true });
+      } catch (e) {}
+    }
+    setTimeout(removeNetlifyOverlay, 1000);
+    setTimeout(removeNetlifyOverlay, 3000);
+
     applyThemePack(db.activeThemeId, false);
     applyLabels();
     hydrateCustomerInputs();
