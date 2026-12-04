@@ -2047,6 +2047,8 @@
       renderSlots();
       renderPastBookings();
     }
+    var bar = document.querySelector(".bottom-bar");
+    if (bar) bar.classList.remove("nav-hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -2179,6 +2181,21 @@
         });
       }
     });
+
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
+    window.addEventListener("scroll", function () {
+      var currY = window.scrollY || window.pageYOffset || 0;
+      var bar = document.querySelector(".bottom-bar");
+      if (!bar) return;
+      if (currY <= 15) {
+        bar.classList.remove("nav-hidden");
+      } else if (currY > lastScrollY + 6) {
+        bar.classList.add("nav-hidden");
+      } else if (currY < lastScrollY - 6) {
+        bar.classList.remove("nav-hidden");
+      }
+      lastScrollY = currY < 0 ? 0 : currY;
+    }, { passive: true });
   }
 
   function initSplash() {
